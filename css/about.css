@@ -1,0 +1,465 @@
+/* ==========================================
+   ABOUT PAGE STYLES
+   Creative Nest Media
+   ========================================== */
+
+/* Update your existing .navbar class */
+.navbar {
+    background-color: var(--primary-dark);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    /* Reduced vertical padding from 15px to 8px or 10px */
+    padding: 8px 0; 
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Ensure the container and nav-links are aligned */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* This keeps everything centered vertically */
+}
+
+/* Reduce the logo height if it's stretching the bar */
+.logo-img {
+    height: 45px; /* Adjust this number to your preference */
+    width: auto;
+}
+
+/* Ensure buttons don't have excessive internal padding */
+.nav-cta {
+    padding: 8px 20px; /* Slimmer button padding */
+    font-size: 0.9rem;
+}
+
+/* Optional: If you want it transparent at first and solid on scroll, 
+   you'll need a small JS script, but this solid fix works instantly. */
+
+
+/* Who We Are Section */
+.who-we-are-section {
+    padding: 100px 0;
+    background: var(--pure-white);
+}
+
+.who-we-are-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.who-we-are-content {
+    padding-right: 20px;
+}
+
+.section-subtitle {
+    font-family: var(--font-headline);
+    font-size: 1.2rem;
+    color: var(--primary-orange);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 20px;
+}
+
+.lead-text {
+    font-family: var(--font-headline);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.body-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+}
+
+.stats-row {
+    display: flex;
+    gap: 40px;
+    padding-top: 30px;
+    border-top: 2px solid var(--off-white);
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-box .stat-number {
+    display: block;
+    font-family: var(--font-headline);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-orange);
+    margin-bottom: 5px;
+}
+
+.stat-box .stat-label {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.who-we-are-image {
+    position: relative;
+}
+
+.who-we-are-image img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    background: var(--primary-orange);
+    color: var(--pure-white);
+    padding: 30px 40px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(242, 101, 34, 0.4);
+}
+
+.experience-badge .years {
+    display: block;
+    font-family: var(--font-headline);
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.experience-badge .text {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+}
+
+/* Why Choose Us Section */
+.why-choose-section {
+    padding: 100px 0;
+    background: var(--primary-dark);
+    color: var(--pure-white);
+}
+
+.why-choose-section .section-header h2 {
+    color: var(--pure-white);
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.why-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px 30px;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.why-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(242, 101, 34, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(242, 101, 34, 0.3);
+}
+
+.why-card:hover::before {
+    opacity: 1;
+}
+
+.why-number {
+    font-family: var(--font-headline);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-orange);
+    opacity: 0.3;
+    margin-bottom: 15px;
+    line-height: 1;
+}
+
+.why-card h4 {
+    font-family: var(--font-headline);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--pure-white);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.why-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* Certifications Section */
+.certifications-section {
+    padding: 100px 0;
+    background: var(--off-white);
+}
+
+.certifications-section .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.certifications-section .section-header p {
+    color: var(--text-gray);
+    font-size: 1.2rem;
+    margin-top: 20px;
+}
+
+.certs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.cert-card {
+    background: var(--pure-white);
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+    border-bottom: 4px solid transparent;
+}
+
+.cert-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    border-bottom-color: var(--primary-orange);
+}
+
+.cert-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(242, 101, 34, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: var(--primary-orange);
+}
+
+.cert-card h4 {
+    font-family: var(--font-headline);
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.cert-card p {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.cert-date {
+    display: inline-block;
+    background: var(--off-white);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    font-weight: 500;
+}
+
+.cert-cta {
+    text-align: center;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-outline-dark {
+    background: transparent;
+    color: var(--primary-dark);
+    border: 2px solid var(--primary-dark);
+    padding: 15px 35px;
+    font-family: var(--font-headline);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-outline-dark:hover {
+    background: var(--primary-dark);
+    color: var(--pure-white);
+}
+
+/* About CTA Section */
+.about-cta-section {
+    padding: 70px 0; /* Changed from 100px */
+}
+
+.cta-content h2 {
+    margin-bottom: 15px; /* Tighter gap under the heading */
+    font-size: 2.5rem;   /* Slightly smaller font takes up less vertical room */
+}
+
+.cta-content p {
+    margin-bottom: 30px; /* Brings the buttons closer to the text */
+}
+
+.cta-buttons .btn {
+    padding: 12px 30px; /* Slimmer buttons */
+}
+
+.cta-buttons .btn-primary {
+    background: var(--pure-white);
+    color: var(--primary-orange);
+}
+
+.cta-buttons .btn-primary:hover {
+    background: var(--primary-dark);
+    color: var(--pure-white);
+}
+
+.cta-buttons .btn-outline {
+    border-color: var(--pure-orange);
+    color: var(--pure-dark);
+}
+
+.cta-buttons .btn-outline:hover {
+    background: var(--pure-white);
+    color: var(--primary-orange);
+}
+
+/* Header Box Dark Variant */
+.header-box.dark {
+    background: var(--primary-dark);
+}
+
+/* ==========================================
+   RESPONSIVE STYLES
+   ========================================== */
+
+@media (max-width: 1024px) {
+    .who-we-are-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    
+    .who-we-are-image {
+        order: -1;
+    }
+    
+    .experience-badge {
+        bottom: -20px;
+        left: 20px;
+        padding: 20px 30px;
+    }
+    
+    .experience-badge .years {
+        font-size: 2.5rem;
+    }
+    
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .certs-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero {
+        padding: 120px 0 40px;
+    }
+    
+    .lead-text {
+        font-size: 1.5rem;
+    }
+    
+    .stats-row {
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    .vision-mission-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .why-choose-section .section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .team-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .certs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cert-cta {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-content h2 {
+        font-size: 2rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .ethos-banner {
+        padding: 30px;
+    }
+    
+    .ethos-banner p {
+        font-size: 1.1rem;
+    }
+}

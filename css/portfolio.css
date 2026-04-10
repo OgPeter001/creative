@@ -1,0 +1,474 @@
+/* ==========================================
+   PORTFOLIO PAGE STYLES
+   Creative Nest Media
+   ========================================== */
+
+   .navbar {
+    padding: 5px 0; /* Reduced from 15px to nearly half */
+    background-color: var(--primary-dark);
+    min-height: auto; /* Ensures no minimum height is forcing it open */
+}
+
+.nav-link {
+    padding: 5px 12px; /* Tightens the gap between the text and the edges */
+}
+
+.btn-primary { 
+    /* This targets your 'GET QUOTE' button */
+    padding: 8px 20px; /* Reduced vertical padding */
+    font-size: 0.85rem; /* Slightly smaller text helps the height */
+}
+
+.logo-img {
+    height: 45px; /* Manually constraining the logo height often shrinks the bar */
+    width: auto;
+}
+
+/* Portfolio Hero Section - SLIMMED & CLEAN */
+.portfolio-hero {
+    /* 1. Remove backgrounds and overlays */
+    background: transparent; 
+    
+    /* 2. Dramatically reduce height (Padding) */
+    /* Adjust '40px' to make it even shorter if needed */
+    padding: 40px 20px; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Remove the pseudo-element overlay entirely */
+.portfolio-hero::before {
+    display: none;
+}
+
+.portfolio-hero .section-header {
+    /* 1. Remove the solid orange & the image backgrounds */
+    background: transparent !important; 
+
+    /* 2. Tighten vertical height */
+    /* Changed from 100px to 20px to remove the 'box' feel */
+    padding: 20px 0; 
+
+    /* 3. Ensure content alignment */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+/* Adjust the title spacing if it feels too cramped */
+.portfolio-hero .section-header h1 {
+    margin: 0;
+    color: var(--primary-dark); /* Or your preferred text color */
+}
+
+.portfolio-hero .section-header p {
+    /* 1. Update text color since background is now gone (assuming light page) */
+    color: var(--text-gray); 
+    
+    /* 2. Reduce the top margin to pull it closer to the title */
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 10px auto 0; 
+}
+
+/* Portfolio Grid Section */
+.portfolio-section {
+    padding: 80px 0;
+    background-color: var(--off-white);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+/* Portfolio Card */
+.portfolio-card {
+    background: var(--pure-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.portfolio-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-card:hover .portfolio-image img {
+    transform: scale(1.1);
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(45, 42, 74, 0.9) 0%, rgba(45, 42, 74, 0.4) 50%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 30px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.portfolio-card:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+.btn-see-more {
+    background: var(--primary-orange);
+    color: var(--pure-white);
+    border: none;
+    padding: 14px 35px;
+    font-family: var(--font-headline);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 50px;
+    cursor: pointer;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(242, 101, 34, 0.4);
+}
+
+.btn-see-more:hover {
+    background: var(--primary-orange-light);
+    transform: translateY(0) scale(1.05);
+    box-shadow: 0 8px 30px rgba(242, 101, 34, 0.5);
+}
+
+.portfolio-card:hover .btn-see-more {
+    transform: translateY(0);
+}
+
+.portfolio-info {
+    padding: 25px 30px;
+    background: var(--pure-white);
+}
+
+.portfolio-info h3 {
+    font-family: var(--font-headline);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.portfolio-category {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   PORTFOLIO MODAL WITH SLIDESHOW
+   ========================================== */
+
+.portfolio-modal {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    overflow-y: auto;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.portfolio-modal .modal-content {
+    background: var(--pure-white);
+    margin: 50px auto;
+    padding: 0;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow: hidden;
+    position: relative;
+    animation: modalSlideUp 0.4s ease;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    font-weight: 300;
+    color: var(--pure-white);
+    cursor: pointer;
+    z-index: 10;
+    width: 45px;
+    height: 45px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: var(--primary-orange);
+    transform: rotate(90deg);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--bg-dark) 100%);
+    padding: 40px 50px 30px;
+    color: var(--pure-white);
+}
+
+.modal-header h2 {
+    font-family: var(--font-headline);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+#modalCategory {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--primary-orange);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+/* Slideshow Container */
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background: var(--bg-dark);
+    overflow: hidden;
+}
+
+.slideshow-wrapper {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Slideshow Buttons */
+.slideshow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pure-white);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.slideshow-btn:hover {
+    background: var(--primary-orange);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn {
+    left: 25px;
+}
+
+.next-btn {
+    right: 25px;
+}
+
+.slideshow-btn svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Slideshow Dots */
+.slideshow-dots {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.dot.active {
+    background: var(--primary-orange);
+    transform: scale(1.3);
+}
+
+/* Modal Description */
+.modal-description {
+    padding: 35px 50px;
+    background: var(--pure-white);
+}
+
+.modal-description p {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-gray);
+}
+
+/* ==========================================
+   RESPONSIVE STYLES
+   ========================================== */
+
+@media (max-width: 1024px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .slideshow-container {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-hero {
+        padding: 120px 0 40px;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .portfolio-image {
+        height: 240px;
+    }
+    
+    .portfolio-modal .modal-content {
+        width: 95%;
+        margin: 20px auto;
+    }
+    
+    .slideshow-container {
+        height: 300px;
+    }
+    
+    .modal-header {
+        padding: 30px 25px 20px;
+    }
+    
+    .modal-header h2 {
+        font-size: 1.6rem;
+    }
+    
+    .slideshow-btn {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .prev-btn {
+        left: 10px;
+    }
+    
+    .next-btn {
+        right: 10px;
+    }
+    
+    .modal-description {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-info h3 {
+        font-size: 1.2rem;
+    }
+    
+    .slideshow-container {
+        height: 250px;
+    }
+    
+    .modal-header h2 {
+        font-size: 1.3rem;
+    }
+}
